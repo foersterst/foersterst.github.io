@@ -6,6 +6,8 @@ output: rmarkdown::html_vignette
 * TOC
 {:toc}
 
+Source: simulate-ou.qmd
+
 2026-12-04
 
 The Ornstein-Uhlenbeck (OU) model is a common model of trait evolution.
