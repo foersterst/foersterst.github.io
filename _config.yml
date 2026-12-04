@@ -27,6 +27,7 @@ navbar-links:
     - All code: pages/code
     - "gbscan pipeline": pages/code/gbscan-tityus
     - "treepplr reform": pages/code/treepplr-example
+    - "simulate OU": pages/code/simulate-ou
   Projects: pages/projects
   Contact: pages/contactme
 
