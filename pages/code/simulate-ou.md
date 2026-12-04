@@ -214,7 +214,7 @@ ggplot(df, aes(time, trait, group = lineage)) +
 ## Things to try
 
 **Change α only.** Keep `sigma2` the same and increase `alpha`. The
-lineages go back to θ more quickly, and the band around `theta` becomes
+lineages go back to `theta` more quickly, and the band around `theta` becomes
 narrower.
 
 **Change σ² only.** Keep `alpha` the same and increase `sigma2`. The
