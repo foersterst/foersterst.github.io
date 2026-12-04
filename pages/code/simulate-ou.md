@@ -81,8 +81,8 @@ simulate_ou <- function(
 
 | Argument | Type | Default | Description |
 |----|----|----|----|
-| `alpha` | Number, 0 or more | none | Strength of selection to the optimum. |
-| `sigma2` | Number, more than 0 | none | Rate of random change. |
+| `alpha` | Number, zero or more | none | Strength of selection to the optimum. |
+| `sigma2` | Number, more than zero | none | Rate of random change. |
 | `theta` | Number | `0` | Optimum trait value. |
 | `x0` | Number | `0` | Start value. All lineages start at this value. |
 | `n_paths` | Whole number | `100` | Number of lineages to simulate. |
@@ -121,6 +121,7 @@ Each step uses two values: `decay` and `sd_step`.
 
 - `decay` tells how much of the distance to `theta` remains after one step. A
   large `alpha` gives a small `decay`. The trait then moves back to `theta` quickly.
+
 - `sd_step` is the standard deviation of the random change in one step.
 
 When `alpha` is more than zero, the function uses these equations:
@@ -253,7 +254,9 @@ because it estimates α and σ² separately.
 - The lineages are independent. **The function does not simulate
   evolution along a phylogenetic tree**. Thus, it is for teaching and
   for figures. It is not for tests of comparative methods on real trees.
+
 - All lineages have the same α, σ² and θ (`theta`). The function does not simulate
   models with more than one optimum.
+  
 - The function does not check its arguments. If α is negative, the
   results are not correct.
