@@ -1,6 +1,18 @@
 /* Styles for the pages in pages/code/ only.
    _config.yml loads this file for that folder (see "defaults"). */
 
+/* GitHub's system fonts for text and code (the navbar keeps IBM Plex Mono) */
+body,
+h1, h2, h3, h4, h5, h6 {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans",
+               Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+}
+
+code, pre, kbd, samp {
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+               "Liberation Mono", monospace;
+}
+
 /* Smaller page title (the theme uses 3.125rem, and 5rem on wide screens) */
 .intro-header .page-heading h1 {
   font-size: 1.75rem;
