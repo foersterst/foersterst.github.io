@@ -1,0 +1,56 @@
+/* Dark syntax highlighting for Rouge, GitHub "dark dimmed" palette.
+   The r-* classes are added by /assets/js/r-highlight.js for R code. */
+
+.highlight,
+.highlight pre,
+pre.highlight {
+  background-color: #22272e;
+  color: #e6edf3;
+}
+
+.highlight pre,
+pre.highlight,
+code {
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+pre.highlight { font-size: 0.85em; line-height: 1.6; padding: 14px 16px; border-radius: 6px; border: none; }
+
+.highlight .c,  .highlight .c1, .highlight .cm,
+.highlight .cs, .highlight .cp, .highlight .ch,
+.highlight .cpf                                 { color: #768390; font-style: normal; }  /* comments */
+
+.highlight .k,  .highlight .kd, .highlight .kn,
+.highlight .kp, .highlight .kr, .highlight .kt  { color: #f69d50; }  /* function, if, for, return */
+.highlight .kc                                  { color: #6cb6ff; }  /* TRUE, FALSE, NULL, NA */
+
+.highlight .s,  .highlight .s1, .highlight .s2,
+.highlight .sb, .highlight .sc, .highlight .sd,
+.highlight .se, .highlight .sh, .highlight .si,
+.highlight .sx, .highlight .sr, .highlight .ss  { color: #96d0ff; }  /* strings */
+
+.highlight .m,  .highlight .mi, .highlight .mf,
+.highlight .mh, .highlight .mo, .highlight .il  { color: #6cb6ff; }  /* numbers */
+
+.highlight .n,  .highlight .nv, .highlight .vi,
+.highlight .vg, .highlight .nx, .highlight .py,
+.highlight .nf, .highlight .fm, .highlight .nb,
+.highlight .bp                                  { color: #e6edf3; }  /* names and function calls */
+.highlight .na                                  { color: #f69d50; }  /* argument names */
+.highlight .nc, .highlight .nn, .highlight .nt  { color: #dcbdfb; }  /* classes, namespaces */
+
+.highlight .o,  .highlight .ow                  { color: #f47067; }  /* operators: <- $ - |> */
+.highlight .p                                   { color: #e6edf3; }  /* punctuation */
+
+.highlight .gd                                  { color: #f47067; }
+.highlight .gi                                  { color: #8ddb8c; }
+.highlight .gh, .highlight .gu                  { color: #6cb6ff; font-weight: bold; }
+.highlight .err                                 { color: #f47067; background: none; }
+.highlight .w                                   { color: #e6edf3; }
+
+/* R extras (added by r-highlight.js) */
+.highlight .r-def                               { color: #dcbdfb; }  /* name <- function */
+.highlight .r-ns, .highlight .r-ns-op           { color: #dcbdfb; }  /* pkg:: */
+.highlight .r-arg                               { color: #f69d50; }  /* name = inside a call */
+.highlight .r-call                              { color: #e6edf3; }  /* fun( */
+.highlight .r-plain-op                          { color: #e6edf3; }  /* =, comma etc. lexed as operator */
