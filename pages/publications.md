@@ -19,6 +19,7 @@ title: ""
 
 - Silva‐Júnior, A. O., Celante, G. L., **Foerster, S. Í. A.**, Feitosa, M. L. B., Moura, G. J. B., & Lira, A. F. A. (2026). Influence of Seasonality on Habitat use and Spatial Distribution Patterns of Tree‐Dwelling Scorpion (Physoctonus debilis) in Brazilian Caatinga. New Zealand Journal of Zoology, 53(3), e70065. [view](https://doi.org/10.1002/njz2.70065)
 
+- Pereira, C., Barros Machado, C., **Foerster, S. Í. A.**, Díaz-Jaimes, P., & Torres, R. (2026). DNA barcode, population genetic structure and a novel perspective on the global fishery management units of the dolphinfish Coryphaena hippurus (Perciformes: Coryphaenidae). Scientia Marina, 90(3), e128. https://doi.org/10.3989/scimar.05739.128
 
 ### 2025
 
