@@ -314,6 +314,8 @@ defaults:
       js:
         - "/assets/js/copy-code.js"
         - "/assets/js/r-highlight.js"
+        - "/assets/js/mathjax-config.js"
+        - "https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"
 
 # Exclude these files from production site
 exclude:

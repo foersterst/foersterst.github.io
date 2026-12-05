@@ -1,4 +1,7 @@
-# Simulate an Ornstein-Uhlenbeck process in R
+---
+title: "Simulate an Ornstein-Uhlenbeck process in R"
+output: rmarkdown::html_vignette
+---
 
 * TOC
 {:toc}
@@ -33,8 +36,8 @@ Two more values come from these parameters:
 - The **phylogenetic half-life**, $t_{1/2} = \ln(2) / \alpha$. This is
   the time that a lineage needs to move half the distance from its start
   value to θ.
-- The **stationary variance**, $\eta = \sigma^2/2\alpha$. This is the
-  spread of trait values after random change and selection are in
+- The **stationary variance**, $\eta = \sigma^2 / (2\alpha)$. This is
+  the spread of trait values after random change and selection are in
   balance.
 
 If α = 0, there is no selection. The OU process then becomes Brownian
