@@ -63,3 +63,39 @@ figure.highlight:hover .copy-code-button,
 code.highlighter-rouge {
   color: #f69d50;
 }
+
+/* ---------- Text spacing, like GitHub's Markdown preview ---------- */
+main {
+  line-height: 1.5;
+}
+
+main p,
+main ul,
+main ol,
+main blockquote,
+main table,
+main pre,
+main .highlighter-rouge {
+  margin-top: 0;
+  margin-bottom: 1rem;           /* one blank line between blocks (theme: 1.875rem above and below) */
+}
+
+main li {
+  line-height: 1.5;              /* lines inside a bullet */
+}
+
+main li + li {
+  margin-top: 0.25em;            /* gap between bullets */
+}
+
+main li > p {
+  margin-bottom: 0.5rem;         /* loose lists: paragraphs inside bullets */
+}
+
+main h2,
+main h3,
+main h4 {
+  margin-top: 1.5rem;
+  margin-bottom: 1rem;
+  line-height: 1.25;
+}
