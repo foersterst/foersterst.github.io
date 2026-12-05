@@ -7,7 +7,7 @@ execute:
   message: false
 ---
 
-Source: simulate-ou.qmd
+Source: [simulate-ou.qmd](https://github.com/foersterst/foersterst.github.io/blob/master/pages/code/simulate-ou.qmd)
 
 The Ornstein-Uhlenbeck (OU) model is a common model of trait evolution. In this model, a trait changes at random, but selection pulls the trait back to an optimum value.
 
@@ -15,22 +15,26 @@ Below is an R function that simulates an OU process. You can use it to make figu
 
 ## The model
 
+------------------------------------------------------------------------
+
 The OU model has three parameters:
 
 | Parameter | Name | What it controls |
 |------------------------|------------------------|------------------------|
-| θ (theta) | Optimum | The trait value that selection prefers. |
-| σ² (sigma2) | Rate | How fast the trait changes at random. |
-| α (alpha) | Strength of selection | How strongly selection pulls the trait to θ. |
+| θ | Optimum | The trait value that selection prefers. |
+| σ² | Rate | How fast the trait changes at random. |
+| α | Strength of selection | How strongly selection pulls the trait to θ. |
 
 Two more values come from these parameters:
 
-- The **phylogenetic half-life**, t½ = ln(2) / α. This is the time that a lineage needs to move half the distance from its start value to θ.
-- The **stationary variance**, η = σ² / (2α). This is the spread of trait values after random change and selection are in balance.
+- The **phylogenetic half-life**, $t_{1/2} = \ln(2) / \alpha$. This is the time that a lineage needs to move half the distance from its start value to θ.
+- The **stationary variance**, $\eta = \sigma^2/2\alpha$. This is the spread of trait values after random change and selection are in balance.
 
-If α is 0, there is no selection. The OU process then becomes Brownian motion, and lineages drift apart without limit.
+If α = 0, there is no selection. The OU process then becomes Brownian motion, and lineages drift apart without limit.
 
 ## The function
+
+------------------------------------------------------------------------
 
 ```{r}
 simulate_ou <- function(
@@ -68,8 +72,6 @@ simulate_ou <- function(
 }
 ```
 
-## Arguments
-
 | Argument | Type | Default | Description |
 |------------------|------------------|------------------|------------------|
 | `alpha` | Number, 0 or more | none | Strength of selection to the optimum. |
@@ -81,8 +83,6 @@ simulate_ou <- function(
 | `n_steps` | Whole number | `500` | Number of time steps. |
 
 You must give `alpha` and `sigma2`. The other arguments have default values.
-
-## Return value
 
 The function returns a list with five items:
 
@@ -96,34 +96,26 @@ The function returns a list with five items:
 
 The list keeps the parameter values, so a plot function can read them later.
 
-## How the function works
-
-### 1. Prepare the time steps and the matrix
-
 The function divides `t_max` by `n_steps` to get the step size, `dt`. Then it makes an empty matrix with one row for each time point and one column for each lineage. It puts the start value `x0` in the first row.
-
-### 2. Calculate the two step values
 
 Each step uses two values: `decay` and `sd_step`.
 
 - `decay` tells how much of the distance to θ remains after one step. A large α gives a small `decay`. The trait then moves back to θ quickly.
 - `sd_step` is the standard deviation of the random change in one step.
 
-When α is more than 0, the function uses these equations:
+When α \> 0, the function uses these equations:
 
 ```         
 decay = exp(-alpha * dt)
 sd_step = sqrt(sigma2 / (2 * alpha) * (1 - exp(-2 * alpha * dt)))
 ```
 
-When α is 0, the equation for `sd_step` divides by 0. Thus the function uses the Brownian motion values instead:
+When α = 0, the equation for `sd_step` divides by 0. Thus the function uses the Brownian motion values instead:
 
 ```         
 decay = 1
 sd_step = sqrt(sigma2 * dt)
 ```
-
-### 3. Move each lineage one step at a time
 
 For each step, the function calculates the next trait value of all lineages together:
 
@@ -135,11 +127,9 @@ The first part pulls the trait to θ. The second part adds random change from a 
 
 The size of `dt` changes only how smooth the lines look in a plot.
 
-### 4. Return the results
-
-The function puts the time points, the trait matrix and the parameters in a list.
-
 ## Example: simulate and plot
+
+------------------------------------------------------------------------
 
 This example simulates 30 lineages. They start away from the optimum, at -1.
 
@@ -171,6 +161,8 @@ The solid blue line shows θ. The dashed red lines show θ ± 2 standard deviati
 
 ## Example: plot with ggplot2
 
+------------------------------------------------------------------------
+
 To use ggplot2, change the matrix to a long data frame first:
 
 ```{r}
@@ -193,15 +185,17 @@ ggplot(df, aes(time, trait, group = lineage)) +
 
 ## Things to try
 
+------------------------------------------------------------------------
+
 **Change α only.** Keep `sigma2` the same and increase `alpha`. The lineages go back to θ more quickly, and the band around θ becomes narrower.
 
 **Change σ² only.** Keep `alpha` the same and increase `sigma2`. The lines become more irregular, and the band becomes wider.
 
-**Get the same spread in two ways.** The stationary variance is η = σ² / (2α). If you multiply α and σ² by the same number, η does not change. For example, these two simulations both have η = 0.1. The plot shows them side by side:
+**Get the same η in two ways.** If you multiply α and σ² by the same number, η does not change. For example, these two simulations both have η = 0.1. The plot shows them side by side:
 
 ```{r}
-slow <- simulate_ou(alpha = 0.05, sigma2 = 0.01)  # slow change, weak selection
-fast <- simulate_ou(alpha = 0.5,  sigma2 = 0.10)  # fast change, strong selection
+slow <- simulate_ou(alpha = 0.05, sigma2 = 0.01) # slow change, weak selection
+fast <- simulate_ou(alpha = 0.5,  sigma2 = 0.10) # fast change, strong selection
 
 band <- 2 * sqrt(0.1)
 par(mfrow = c(1, 2), mar = c(4, 4, 2, 1))
@@ -214,9 +208,11 @@ for (sim_i in list(slow, fast)) {
 }
 ```
 
-Both groups of lineages have the same long-term spread. But the lines look different. In `slow`, the lineages move slowly and stay away from θ for a long time. In `fast`, the lineages change all the time, but selection pulls them back quickly. If you only measure the spread of trait values, you cannot see this difference. An OU model can find it, because it estimates α and σ² separately.
+Both groups of lineages have the same long-term spread. But the lines look different. In `slow` (left), the lineages move slowly and stay away from θ for a long time. In `fast` (right), the lineages change all the time, but selection pulls them back quickly. If you only measure the spread of trait values, you cannot see this difference. An OU model can find it, because it estimates α and σ² separately.
 
 ## Limits
+
+------------------------------------------------------------------------
 
 - The lineages are independent. **The function does not simulate evolution along a phylogenetic tree**. Thus, it is for teaching and for figures. It is not for tests of comparative methods on real trees.
 - All lineages have the same α, σ² and θ. The function does not simulate models with more than one optimum.
