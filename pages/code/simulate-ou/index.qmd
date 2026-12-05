@@ -1,6 +1,5 @@
 ---
 title: "Simulate an Ornstein-Uhlenbeck process in R"
-date: 2026-12-04
 format: gfm
 execute:
   warning: false

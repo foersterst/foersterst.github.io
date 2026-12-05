@@ -1,12 +1,16 @@
 ---
-title: "Simulate an Ornstein-Uhlenbeck process in R"
-output: rmarkdown::html_vignette
+title: Simulate an Ornstein-Uhlenbeck process in R
+format: gfm
+execute:
+  warning: false
+  message: false
 ---
+
+
+December 5, 2026
 
 * TOC
 {:toc}
-
-2026-12-04
 
 Source:
 [index.qmd](https://github.com/foersterst/foersterst.github.io/blob/master/pages/code/simulate-ou/index.qmd)

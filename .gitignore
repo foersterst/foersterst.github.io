@@ -17,3 +17,4 @@ beautiful-jekyll-theme-*.gem
 vendor/
 .bundle/
 Claude outputs/
+.quarto/

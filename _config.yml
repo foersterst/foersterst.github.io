@@ -328,6 +328,7 @@ exclude:
   - screenshot.png
   - docs/
   - vendor/
+  - "*.qmd"
 
 plugins:
   - jekyll-paginate

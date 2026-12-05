@@ -1,0 +1,14 @@
+# Shared Quarto settings for every .qmd under pages/code/.
+# Each tutorial then renders to an index.md that Jekyll can use as it is.
+project:
+  type: default
+
+# Date shown under the title: the day the page was last rendered
+date: today
+date-format: "MMMM D, YYYY"
+
+format:
+  gfm:
+    preserve-yaml: true             # keep the YAML header (title etc.) in the .md, for Jekyll
+    include-before-body: _toc.md    # put the kramdown table of contents at the top
+    template: _template.md          # no extra '# Title' heading (Jekyll shows the title)
