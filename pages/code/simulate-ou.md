@@ -6,7 +6,8 @@ output: rmarkdown::html_vignette
 * TOC
 {:toc}
 
-Source: [simulate-ou.qmd](https://github.com/foersterst/foersterst.github.io/blob/master/pages/code/simulate-ou.qmd)
+Source:
+[simulate-ou.qmd](https://github.com/foersterst/foersterst.github.io/blob/master/pages/code/simulate-ou.qmd)
 
 2026-12-04
 
@@ -23,20 +24,22 @@ You do not need other packages.
 The OU model has three parameters:
 
 | Parameter | Name | What it controls |
-|----|----|----|
+|------------------------|------------------------|------------------------|
 | `theta` | Optimum | The trait value that selection prefers. |
 | `sigma2` | Rate | How fast the trait changes at random. |
 | `alpha` | Strength of selection | How strongly selection pulls the trait to `theta`. |
 
 Two more values come from these parameters:
 
-- The **phylogenetic half-life**, t½ = ln(2) / α. This is the time that
-  a lineage needs to move half the distance from its start value to `theta`.
+- The **phylogenetic half-life**, $t_{1/2} = \ln(2) / \alpha$. This is
+  the time that a lineage needs to move half the distance from its start
+  value to θ.
 
-- The **stationary variance**, η = σ² / (2α). This is the spread of
-  trait values after random change and selection are in balance.
+- The **stationary variance**, $\eta = \sigma^2 / 2\alpha$. This is the
+  spread of trait values after random change and selection are in
+  balance.
 
-If α is zero, there is no pull and the process becomes Brownian motion;
+If α = 0, there is no pull and the process becomes Brownian motion;
 lineages drift apart without limit.
 
 ## The function
@@ -77,10 +80,10 @@ simulate_ou <- function(
 }
 ```
 
-## Arguments
+Arguments
 
 | Argument | Type | Default | Description |
-|----|----|----|----|
+|------------------|------------------|------------------|------------------|
 | `alpha` | Number, zero or more | none | Strength of selection to the optimum. |
 | `sigma2` | Number, more than zero | none | Rate of random change. |
 | `theta` | Number | `0` | Optimum trait value. |
@@ -97,7 +100,7 @@ values.
 The function returns a list with five items:
 
 | Item | Contents |
-|----|----|
+|------------------------------------|------------------------------------|
 | `time` | A vector with the time points. Its length is `n_steps + 1`. |
 | `x` | A matrix with the trait values. Each row is one time point. Each column is one lineage. |
 | `alpha` | The value of `alpha` that you used. |
@@ -107,50 +110,43 @@ The function returns a list with five items:
 The list keeps the parameter values, so a plot function can read them
 later.
 
-## How the function works
-
-### 1. Prepare the time steps and the matrix
-
 The function divides `t_max` by `n_steps` to get the step size, `dt`.
 Then it makes an empty matrix with one row for each time point and one
 column for each lineage. It puts the start value `x0` in the first row.
 
-### 2. Calculate the two step values
-
 Each step uses two values: `decay` and `sd_step`.
 
-- `decay` tells how much of the distance to `theta` remains after one step. A
-  large `alpha` gives a small `decay`. The trait then moves back to `theta` quickly.
+- `decay` tells how much of the distance to θ remains after one step. A
+  large ⍺ gives a small `decay`. The trait then moves back to θ quickly.
 
 - `sd_step` is the standard deviation of the random change in one step.
 
-When `alpha` is more than zero, the function uses these equations:
+When ⍺ \> 0, the function uses these equations:
 
-    decay = exp(-alpha * dt)
-    sd_step = sqrt(sigma2 / (2 * alpha) * (1 - exp(-2 * alpha * dt)))
+```         
+decay = exp(-alpha * dt)
+sd_step = sqrt(sigma2 / (2 * alpha) * (1 - exp(-2 * alpha * dt)))
+```
 
-When `alpha` is zero, the equation for `sd_step` divides by zero. Thus the function
+When ⍺ = 0, the equation for `sd_step` divides by 0. Thus the function
 uses the Brownian motion values instead:
 
-    decay = 1
-    sd_step = sqrt(sigma2 * dt)
-
-### 3. Move each lineage one step at a time
+```         
+decay = 1
+sd_step = sqrt(sigma2 * dt)
+```
 
 For each step, the function calculates the next trait value of all
 lineages together:
 
-    next value = theta + (current value - theta) * decay + random change
+```         
+next value = theta + (current value - theta) * decay + random change
+```
 
-The first part pulls the trait to `theta`. The second part adds random change
-from a normal distribution with mean zero and standard deviation `sd_step`.
+The first part pulls the trait to θ. The second part adds random change
+from a normal distribution with mean 0 and standard deviation `sd_step`.
 
 The size of `dt` changes only how smooth the lines look in a plot.
-
-### 4. Return the results
-
-The function puts the time points, the trait matrix and the parameters
-in a list.
 
 ## Example: simulate and plot
 
@@ -183,7 +179,7 @@ abline(h = sim$theta + c(-2, 2) * sqrt(eta), col = "red", lty = 2)
 
 ![](simulate-ou_files/figure-commonmark/unnamed-chunk-2-1.png)
 
-The solid blue line shows `theta`. The dashed red lines show `theta` ± 2 standard
+The solid blue line shows θ. The dashed red lines show θ ± 2 standard
 deviations of the stationary distribution. After some time, most
 lineages stay between the dashed lines.
 
@@ -213,21 +209,19 @@ ggplot(df, aes(time, trait, group = lineage)) +
 
 ## Things to try
 
-**Change α only.** Keep `sigma2` the same and increase `alpha`. The
-lineages go back to `theta` more quickly, and the band around `theta` becomes
-narrower.
+**Change α only.** Keep σ² the same and increase ⍺. The lineages go back
+to θ more quickly, and the band around θ becomes narrower.
 
-**Change σ² only.** Keep `alpha` the same and increase `sigma2`. The
-lines become more irregular, and the band becomes wider.
+**Change σ² only.** Keep ⍺ the same and increase σ². The lines become
+more irregular, and the band becomes wider.
 
-**Get the same spread in two ways.** The stationary variance is η = σ² /
-(2α). If you multiply α and σ² by the same number, η does not change.
-For example, these two simulations both have η = 0.1. The plot shows
-them side by side:
+**Get the same η in two ways.** If you multiply α and σ² by the same
+number, η does not change. For example, these two simulations both have
+η = 0.1. The plot shows them side by side:
 
 ``` r
-slow <- simulate_ou(alpha = 0.05, sigma2 = 0.01)  # slow change, weak selection
-fast <- simulate_ou(alpha = 0.5,  sigma2 = 0.10)  # fast change, strong selection
+slow <- simulate_ou(alpha = 0.05, sigma2 = 0.01) # slow change, weak selection
+fast <- simulate_ou(alpha = 0.5,  sigma2 = 0.10) # fast change, strong selection
 
 band <- 2 * sqrt(0.1)
 par(mfrow = c(1, 2), mar = c(4, 4, 2, 1))
@@ -242,9 +236,9 @@ for (sim_i in list(slow, fast)) {
 
 ![](simulate-ou_files/figure-commonmark/unnamed-chunk-4-1.png)
 
-Both groups of lineages have the same long-term spread. But the lines
-look different. In `slow`, the lineages move slowly and stay away from `theta`
-for a long time. In `fast`, the lineages change all the time, but
+Both groups of lineages have the same η. But the lines look different.
+In `slow` (left), the lineages move slowly and stay away from θ for a
+long time. In `fast` (right), the lineages change all the time, but
 selection pulls them back quickly. If you only measure the spread of
 trait values, you cannot see this difference. An OU model can find it,
 because it estimates α and σ² separately.
@@ -255,8 +249,8 @@ because it estimates α and σ² separately.
   evolution along a phylogenetic tree**. Thus, it is for teaching and
   for figures. It is not for tests of comparative methods on real trees.
 
-- All lineages have the same α, σ² and θ (`theta`). The function does not simulate
+- All lineages have the same α, σ² and θ. The function does not simulate
   models with more than one optimum.
-  
+
 - The function does not check its arguments. If α is negative, the
   results are not correct.
