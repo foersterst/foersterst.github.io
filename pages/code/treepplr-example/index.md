@@ -7,7 +7,7 @@ output: rmarkdown::html_vignette
 {:toc}
 
 Source:
-[treepplr-example.qmd](https://github.com/foersterst/foersterst.github.io/blob/master/pages/code/treepplr-example.qmd)
+[index.qmd](https://github.com/foersterst/foersterst.github.io/blob/master/pages/code/treepplr-example/index.qmd)
 
 This vignette covers:
 
@@ -723,7 +723,7 @@ plot(smc_s1$tree, main = "MAP", x.lim = c(0, max_x), cex = 0.65)
 plot(smc_s2$tree, main = "MCC", x.lim = c(0, max_x), cex = 0.65)
 ```
 
-![](treepplr-example_files/figure-commonmark/unnamed-chunk-25-1.png)
+![](index_files/figure-commonmark/unnamed-chunk-25-1.png)
 
 As expected with so few posterior samples (and not very informative
 data), the MCC and MAP trees have the same topology.
@@ -755,7 +755,7 @@ plot(smc_s3$sample[[3]], main = "sample 3", x.lim = c(0, max_x), cex = 0.65)
 plot(smc_s3$sample[[4]], main = "sample 4", x.lim = c(0, max_x), cex = 0.65)
 ```
 
-![](treepplr-example_files/figure-commonmark/unnamed-chunk-27-1.png)
+![](index_files/figure-commonmark/unnamed-chunk-27-1.png)
 
 Again, with so few posterior samples and not very informative data, the
 isn’t much diversity in tree topology within our posterior. However, the
@@ -799,7 +799,7 @@ plot(mcmc_s1$tree, main = "MAP: MCMC", x.lim = shared_xlim, cex = 0.65)
 plot(smc_s1$tree,  main = "MAP: SMC",  x.lim = shared_xlim, cex = 0.65)
 ```
 
-![](treepplr-example_files/figure-commonmark/unnamed-chunk-29-1.png)
+![](index_files/figure-commonmark/unnamed-chunk-29-1.png)
 
 The MAP topologies from the SMC and MCMC posteriors differ slightly.
 
@@ -880,7 +880,7 @@ plot.phylo(phy, direction = "upwards")
 nodelabels(frame = "none", col = "blue", adj = c(0.5, -0.5))
 ```
 
-![](treepplr-example_files/figure-commonmark/unnamed-chunk-32-1.png)
+![](index_files/figure-commonmark/unnamed-chunk-32-1.png)
 
 `tp_phylo_to_tpPhylo()` walks the tree from the root (node 5) down to
 the tips. Each internal node becomes a `Node` with `left`, `right` and

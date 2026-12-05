@@ -11,7 +11,7 @@ devtools::load_all("~/Documents/treepplr", quiet = TRUE)
 library(ape)
 ```
 
-Source: [treepplr-example.qmd](https://github.com/foersterst/foersterst.github.io/blob/master/pages/code/treepplr-example.qmd)
+Source: [index.qmd](https://github.com/foersterst/foersterst.github.io/blob/master/pages/code/treepplr-example/index.qmd)
 
 This vignette covers:
 

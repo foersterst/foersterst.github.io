@@ -9,7 +9,7 @@ output: rmarkdown::html_vignette
 2026-12-04
 
 Source:
-[simulate-ou.qmd](https://github.com/foersterst/foersterst.github.io/blob/master/pages/code/simulate-ou.qmd)
+[index.qmd](https://github.com/foersterst/foersterst.github.io/blob/master/pages/code/simulate-ou/index.qmd)
 
 The Ornstein-Uhlenbeck (OU) model is a common model of trait evolution.
 In this model, a trait changes at random, but selection pulls the trait
@@ -171,7 +171,7 @@ eta <- sim$sigma2 / (2 * sim$alpha)
 abline(h = sim$theta + c(-2, 2) * sqrt(eta), col = "red", lty = 2)
 ```
 
-![](simulate-ou_files/figure-commonmark/unnamed-chunk-2-1.png)
+![](index_files/figure-commonmark/unnamed-chunk-2-1.png)
 
 The solid blue line shows θ. The dashed red lines show θ ± 2 standard
 deviations of the stationary distribution. After some time, most
@@ -201,7 +201,7 @@ ggplot(df, aes(time, trait, group = lineage)) +
   theme_classic()
 ```
 
-![](simulate-ou_files/figure-commonmark/unnamed-chunk-3-1.png)
+![](index_files/figure-commonmark/unnamed-chunk-3-1.png)
 
 ## Things to try
 
@@ -233,7 +233,7 @@ for (sim_i in list(slow, fast)) {
 }
 ```
 
-![](simulate-ou_files/figure-commonmark/unnamed-chunk-4-1.png)
+![](index_files/figure-commonmark/unnamed-chunk-4-1.png)
 
 Both groups of lineages have the same long-term spread. But the lines
 look different. In `slow` (left), the lineages move slowly and stay away

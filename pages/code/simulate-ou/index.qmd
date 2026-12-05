@@ -7,7 +7,7 @@ execute:
   message: false
 ---
 
-Source: [simulate-ou.qmd](https://github.com/foersterst/foersterst.github.io/blob/master/pages/code/simulate-ou.qmd)
+Source: [index.qmd](https://github.com/foersterst/foersterst.github.io/blob/master/pages/code/simulate-ou/index.qmd)
 
 The Ornstein-Uhlenbeck (OU) model is a common model of trait evolution. In this model, a trait changes at random, but selection pulls the trait back to an optimum value.
 
